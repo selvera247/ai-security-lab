@@ -1,0 +1,21 @@
+[project]
+name = "ai-security-lab"
+version = "0.1.0"
+description = "Hands-on lab for learning to control and audit AI agents"
+requires-python = ">=3.11"
+dependencies = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lab", "lab.controls", "lab.demo"]
+
+[tool.setuptools.package-data]
+lab = ["*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --tb=short"
