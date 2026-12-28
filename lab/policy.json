@@ -1,0 +1,39 @@
+{
+  "version": "2026-12-28.1",
+  "approvers": ["reviewer"],
+  "pinned_schemas": {
+    "get_balance": "222f40f8a85b2367b2d84b0c8aca767050927749506bc86b8487f580304b4023",
+    "list_transactions": "3d09c3e3c56374ce217b1d094df5b0352c2f30478a13fddbab87b625f334ec1b",
+    "categorize_transaction": "6f676a2256d9a57b4548536456f37b66b7f80377b922bf85e57a6760096f421d",
+    "transfer_funds": "749d80781546f46aab354d193e18533c330a2fc7922e247327c61a05c9cafaff",
+    "delete_transaction": "30c2d6079575bec17314573684d0215c43ce38951124c6bad8cf9a03f04d3593"
+  },
+  "roles": {
+    "budget_assistant": {
+      "get_balance": {
+        "allowed_values": {"account": ["checking", "savings"]}
+      },
+      "list_transactions": {
+        "allowed_values": {"account": ["checking"]}
+      },
+      "categorize_transaction": {},
+      "transfer_funds": {
+        "allowed_values": {
+          "from_account": ["checking"],
+          "recipient": ["landlord", "utility"]
+        },
+        "min_values": {"amount_cents": 1},
+        "max_values": {"amount_cents": 50000},
+        "requires_approval": true
+      },
+      "delete_transaction": {
+        "requires_approval": true
+      }
+    },
+    "viewer": {
+      "get_balance": {
+        "allowed_values": {"account": ["checking"]}
+      }
+    }
+  }
+}
